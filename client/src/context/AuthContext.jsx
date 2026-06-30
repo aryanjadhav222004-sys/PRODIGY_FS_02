@@ -4,12 +4,15 @@ const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [token, setToken] = useState(localStorage.getItem('token'));
+  const [token, setToken] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  // Load token on app startup
   useEffect(() => {
     const storedToken = localStorage.getItem('token');
     const storedUser = localStorage.getItem('user');
+    
+    console.log('🔍 Checking stored token on app load:', storedToken ? '✅ Found' : '❌ Not found');
     
     if (storedToken && storedUser) {
       setToken(storedToken);
@@ -19,13 +22,21 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = (userData, authToken) => {
+    console.log('✅ Logging in user, storing token:', authToken);
+    
     setUser(userData);
     setToken(authToken);
+    
+    // Store in localStorage
     localStorage.setItem('token', authToken);
     localStorage.setItem('user', JSON.stringify(userData));
+    
+    console.log('✅ Token stored in localStorage');
   };
 
   const logout = () => {
+    console.log('🚪 Logging out user');
+    
     setUser(null);
     setToken(null);
     localStorage.removeItem('token');

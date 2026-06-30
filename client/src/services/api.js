@@ -9,14 +9,27 @@ const apiClient = axios.create({
   },
 });
 
-// Add token to requests
+// Add token to requests BEFORE sending
 apiClient.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
+  console.log('Token being sent:', token ? '✅ Token found' : '❌ No token'); // Debug
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
-}, (error) => Promise.reject(error));
+}, (error) => {
+  console.error('Request error:', error);
+  return Promise.reject(error);
+});
+
+// Handle responses
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    console.error('Response error:', error.response?.data || error.message);
+    return Promise.reject(error);
+  }
+);
 
 // Auth API
 export const authService = {

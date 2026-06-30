@@ -35,6 +35,11 @@ app.get('/api/health', (req, res) => {
   res.json({ message: 'Server is running' });
 });
 
+// API Root (NEW - ADD THIS)
+app.get('/api', (req, res) => {
+  res.json({ message: 'PRODIGY API is running' });
+});
+
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error(err.stack);
